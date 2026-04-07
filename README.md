@@ -75,3 +75,8 @@ erp-ai-assistant/
 │   └── tsconfig.json
 ├── docker-compose.yml
 └── README.md
+
+
+
+cd ai
+npx ts-node ingest-data.ts

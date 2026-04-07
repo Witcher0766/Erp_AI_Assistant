@@ -1,0 +1,36 @@
+{
+  "ids": [
+    [
+      "2",
+      "fdded3d1-579e-4436-9061-46f7175c1b3f",
+      "2d515ea9-47b5-4c11-ab9f-17096f4683f9",
+      "fb8d4909-e5f5-4f79-9f6e-9cfcc7303a4e",
+      "134846c9-8388-4e95-bc77-bed3079893f5"
+    ]
+  ],
+  "embeddings": null,
+  "documents": [
+    [
+      "Invoice #123 belongs to client ABC Pvt Ltd amount 25000",
+      "ve, performance-optimized UI using React.js and Tailwind CSS, ensuring seamless cross-device user\nexperience.\n\n-- 1 of 1 --\n\n",
+      "ve, performance-optimized UI using React.js and Tailwind CSS, ensuring seamless cross-device user\nexperience.\n\n-- 1 of 1 --\n\n",
+      "ve, performance-optimized UI using React.js and Tailwind CSS, ensuring seamless cross-device user\nexperience.\n\n-- 1 of 1 --\n\n",
+      "ve, performance-optimized UI using React.js and Tailwind CSS, ensuring seamless cross-device user\nexperience.\n\n-- 1 of 1 --\n\n"
+    ]
+  ],
+  "uris": null,
+  "metadatas": null,
+  "distances": [
+    [
+      1.5291448,
+      1.6656859,
+      1.6656859,
+      1.6656859,
+      1.6656859
+    ]
+  ],
+  "include": [
+    "documents",
+    "distances"
+  ]
+}

@@ -1,6 +1,6 @@
 import express from "express";
 import multer from "multer";
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 import XLSX from "xlsx";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
@@ -26,8 +26,10 @@ async function getEmbedding(text: string): Promise<number[]> {
 
 // 🔹 Extract text from PDF
 async function extractPDF(filePath: string) {
-  const data = await pdfParse(fs.readFileSync(filePath));
-  return data.text;
+  const parser = new PDFParse({ data: fs.readFileSync(filePath) });
+  const result = await parser.getText();
+  await parser.destroy();
+  return result.text;
 }
 
 // 🔹 Extract text from Excel
@@ -47,6 +49,30 @@ function extractExcel(filePath: string) {
   return text;
 }
 
+// 🔹 Smart text chunking with overlap
+function chunkText(text: string, maxChunkSize: number, overlap: number): string[] {
+  const lines = text.split(/\n/);
+  const chunks: string[] = [];
+  let currentChunk = "";
+
+  for (const line of lines) {
+    if (currentChunk.length + line.length + 1 > maxChunkSize && currentChunk.length > 0) {
+      chunks.push(currentChunk.trim());
+      // Keep overlap from end of previous chunk
+      const overlapText = currentChunk.slice(-overlap);
+      currentChunk = overlapText + line + "\n";
+    } else {
+      currentChunk += line + "\n";
+    }
+  }
+
+  if (currentChunk.trim().length > 0) {
+    chunks.push(currentChunk.trim());
+  }
+
+  return chunks;
+}
+
 // 🔥 Upload API
 router.post("/", upload.array("files"), async (req, res) => {
   try {
@@ -63,8 +89,8 @@ router.post("/", upload.array("files"), async (req, res) => {
         text = extractExcel(file.path);
       }
 
-      // Split into chunks
-      const chunks = text.match(/(.|[\r\n]){1,500}/g) || [];
+      // Split into meaningful chunks with overlap
+      const chunks = chunkText(text, 500, 50);
 
       for (const chunk of chunks) {
         const embedding = await getEmbedding(chunk);

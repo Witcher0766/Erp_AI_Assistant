@@ -1,0 +1,18 @@
+{
+  "ids": [
+    "1",
+    "2",
+    "79a1595a-2b00-4a46-acc3-dccce625db47"
+  ],
+  "embeddings": null,
+  "documents": [
+    "Employee John works in HR department with salary 50000",
+    "Invoice #123 belongs to client ABC Pvt Ltd amount 25000",
+    "Vishwajeet Kumar\nSoftware Development Engineer | Full Stack Developer | Android Developer\n# kumarvishwajeet076@gmail.com  +91-7070761869 ï LinkedIn § GitHub  Portfolio\nProfessional Summary\nResults-driven Software Development Engineer with 2+ year of professional experience building scalable full-stack, android, and ERP\napplications. Proficient in Angular, Spring Boot, Flutter, React, and Node.js, with hands-on expertise in cloud infrastructure (AWS,\nDocker), REST API design, and AI/LLM integra"
+  ],
+  "uris": null,
+  "metadatas": null,
+  "include": [
+    "documents"
+  ]
+}

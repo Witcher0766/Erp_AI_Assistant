@@ -1,11 +1,11 @@
 import express from "express";
 import dotenv from "dotenv";
+dotenv.config();
+
 import axios from "axios";
 import cors from "cors";
 
 import uploadRouter from "./routes/upload";
-
-dotenv.config();
 
 const app = express();
 
@@ -48,26 +48,27 @@ app.post("/api/ask", async (req, res) => {
       `${CHROMA_BASE}/collections/${collectionId}/query`,
       {
         query_embeddings: [queryEmbedding],
-        n_results: 5,
+        n_results: 10,
       }
     );
 
-    const context = chromaRes.data.documents.flat().join("\n");
+    const context = chromaRes.data.documents.flat().join("\n\n");
 
     const ollamaRes = await axios.post(`${OLLAMA_URL}/api/generate`, {
       model: MODEL,
       prompt: `
-You are an ERP AI assistant.
+You are an intelligent ERP AI assistant. Answer the user's question based on the context provided below.
 
-STRICT RULES:
-- Answer ONLY from provided context
-- If data not found → say "No data found"
-- Be precise and structured
+RULES:
+- Use the provided context to answer the question as accurately as possible
+- If the context contains relevant information, provide a detailed and structured answer
+- If the context truly does not contain any relevant information, say "I couldn't find relevant information for this question in the uploaded documents."
+- Be helpful and provide clear, organized responses
 
-Context:
+Context from uploaded documents:
 ${context}
 
-Question:
+User's Question:
 ${question}
 
 Answer:
